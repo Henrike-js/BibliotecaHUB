@@ -22,10 +22,23 @@
 <TextBlock Text="MINHA BIBLIOTECA" FontSize="11" Foreground="#617971" FontWeight="Bold"/>
 <DockPanel><Button DockPanel.Dock="Right" Name="Novo" Content="＋  Cadastrar livro" VerticalAlignment="Center"/><Button Name="Ouvir" DockPanel.Dock="Right" Content="▶  Ouvir explicação" Background="#DCEAE3" Foreground="#144D41" Margin="0,0,10,0" VerticalAlignment="Center"/><TextBlock Name="Titulo" FontFamily="Georgia" FontSize="34" Margin="0,6"/></DockPanel>
 <TextBlock Name="Regra" Foreground="#526960" TextWrapping="Wrap" Height="44"/>
-<TextBlock Text="Buscar por título, autor, tipo, ano ou código" Foreground="#526960"/><TextBox Name="Busca" ToolTip="Título, autor, tipo, ano ou código" Margin="0,4,0,16"/>
+<TextBlock Text="Buscar por título, autor, tipo, ano ou código" Foreground="#526960"/>
+<DockPanel Margin="0,4,0,12">
+<StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+<TextBlock Name="Posicao" VerticalAlignment="Center" Foreground="#526960" Margin="12,0"/>
+<Button Name="Anterior" Content="‹" ToolTip="Anterior (Shift + Enter)" Padding="13,4" FontSize="20"/>
+<Button Name="Proximo" Content="›" ToolTip="Próximo (Enter)" Padding="13,4" FontSize="20" Margin="4,0,0,0"/>
+</StackPanel>
+<TextBox Name="Busca" ToolTip="Enter para avançar entre os resultados"/>
+</DockPanel>
 </StackPanel>
 <StackPanel DockPanel.Dock="Bottom">
-<DockPanel Margin="0,8"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button Name="Menos" Content="−" Padding="10,5"/><Button Name="Ajustar" Content="Ajustar" Padding="10,5" Margin="4,0"/><Button Name="Mais" Content="+" Padding="10,5"/></StackPanel><TextBlock Name="Total" VerticalAlignment="Center" Foreground="#526960" TextTrimming="CharacterEllipsis"/></DockPanel>
+<DockPanel Margin="0,8"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+<Button Name="Menos" Content="−" Padding="10,5"/>
+<Button Name="Normal" Content="100%" ToolTip="Voltar a 100%" Width="64" Padding="4,5" Margin="4,0"/>
+<Button Name="Mais" Content="+" Padding="10,5"/>
+<Button Name="Ajustar" Content="Ver tudo" Padding="10,5" Margin="8,0,0,0"/>
+</StackPanel><TextBlock Name="Total" VerticalAlignment="Center" Foreground="#526960" TextTrimming="CharacterEllipsis"/></DockPanel>
 <StackPanel Orientation="Horizontal"><Button Name="Editar" IsEnabled="False" Content="Editar" Margin="0,0,10,0"/><Button Name="Excluir" IsEnabled="False" Background="#F4DFD6" Foreground="#933E29"/><TextBlock Name="Estado" Margin="14,0" VerticalAlignment="Center"/> </StackPanel>
 </StackPanel>
 <Grid>

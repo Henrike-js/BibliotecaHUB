@@ -57,7 +57,7 @@ partial class Estante {
         Atualizar();
     }
     void Atualizar(){
-        livros=banco.Ler(grupo); zoom=0;
+        livros=banco.Ler(grupo); zoom=1;
         Campo("Busca").Clear();
         Filtrar();
     }

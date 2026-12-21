@@ -12,25 +12,69 @@ partial class Estante {
     ScrollViewer rolagem;
     double zoom;
     HashSet<Livro> resultados;
+    List<Livro> encontrados;
+    int indiceAtual;
     Dictionary<Livro,Border> caixas = new Dictionary<Livro,Border>();
     string[] cores={"#176657","#305E83","#96532F","#685182","#8C4054","#436B46"};
     Brush Cor(string valor){return (Brush)new BrushConverter().ConvertFromString(valor);}
     void IniciarDesenho(){
         tela=UI<Canvas>("Desenho");
         rolagem=UI<ScrollViewer>("Rolagem");
-        rolagem.SizeChanged+=(s,e)=>Escala();
+        rolagem.SizeChanged+=(s,e)=>{if(zoom==0)Escala();};
+        rolagem.PreviewMouseWheel+=(s,e)=>{
+            if(rolagem.ScrollableWidth>0 && (grupo==1 || Keyboard.Modifiers==ModifierKeys.Shift)){
+                rolagem.ScrollToHorizontalOffset(rolagem.HorizontalOffset-e.Delta);
+                e.Handled=true;
+            }
+        };
+        Botao("Anterior").Click+=(s,e)=>Navegar(-1);
+        Botao("Proximo").Click+=(s,e)=>Navegar(1);
+        Campo("Busca").KeyDown+=(s,e)=>{
+            if(e.Key==Key.Enter){Navegar(Keyboard.Modifiers==ModifierKeys.Shift?-1:1);e.Handled=true;}
+        };
+        Botao("Normal").Click+=(s,e)=>DefinirZoom(1);
         Botao("Mais").Click+=(s,e)=>Ampliar(1.2);
         Botao("Menos").Click+=(s,e)=>Ampliar(1/1.2);
         Botao("Ajustar").Click+=(s,e)=>{zoom=0;Escala();};
     }
     void Ampliar(double fator){
-        zoom=Math.Max(.03,Math.Min(3,((ScaleTransform)tela.LayoutTransform).ScaleX*fator));
+        DefinirZoom(Math.Max(.03,Math.Min(3,((ScaleTransform)tela.LayoutTransform).ScaleX*fator)));
+    }
+    void DefinirZoom(double valor){
+        double fator=valor/((ScaleTransform)tela.LayoutTransform).ScaleX;
+        double x=rolagem.HorizontalOffset+Math.Min(rolagem.ViewportWidth,tela.Width*valor/fator)/2;
+        double y=rolagem.VerticalOffset+Math.Min(rolagem.ViewportHeight,tela.Height*valor/fator)/2;
+        zoom=valor;
         Escala();
+        rolagem.UpdateLayout();
+        rolagem.ScrollToHorizontalOffset(x*fator-rolagem.ViewportWidth/2);
+        rolagem.ScrollToVerticalOffset(y*fator-rolagem.ViewportHeight/2);
+        if(selecionado!=null || Campo("Busca").Text.Trim().Length>0 || fator>1 && valor/fator<.5)Centralizar();
+    }
+    void Navegar(int passo){
+        if(encontrados.Count==0)return;
+        indiceAtual=(indiceAtual+passo+encontrados.Count)%encontrados.Count;
+        Selecionar(encontrados[indiceAtual]);
+        Centralizar();
+    }
+    void Centralizar(){
+        if(indiceAtual<0)return;
+        var caixa=caixas[encontrados[indiceAtual]];
+        double escala=((ScaleTransform)tela.LayoutTransform).ScaleX;
+        rolagem.ScrollToHorizontalOffset((Canvas.GetLeft(caixa)+caixa.Width/2)*escala-rolagem.ViewportWidth/2);
+        rolagem.ScrollToVerticalOffset((Canvas.GetTop(caixa)+caixa.Height/2)*escala-rolagem.ViewportHeight/2);
+    }
+    void Selecionar(Livro livro){
+        selecionado=livro;
+        indiceAtual=encontrados.IndexOf(livro);
+        Marcar(); Selecao();
+        UI<TextBlock>("Total").Text=livro.Nome+"  ·  "+livro.Autor+"  ·  "+livro.Ano+"  ·  "+livro.Tipo;
     }
     void Escala(){
         if(double.IsNaN(tela.Width))return; if(rolagem.ActualWidth<1){tela.LayoutTransform=new ScaleTransform(1,1);return;}
         double escala=Math.Min((rolagem.ActualWidth-12)/tela.Width,(rolagem.ActualHeight-12)/tela.Height);
-        escala=zoom>0?zoom:Math.Max(.08,Math.Min(1.1,escala));
+        escala=zoom>0?zoom:Math.Max(.001,Math.Min(1,escala));
+        Botao("Normal").Content=escala.ToString("0%");
         tela.LayoutTransform=new ScaleTransform(escala,escala);
     }
     void Posicionar(FrameworkElement e,double x,double y){
@@ -76,21 +120,26 @@ partial class Estante {
             BorderThickness=new Thickness(3),Background=escuro?Cor(cor):Brushes.White,Child=bloco,
             Cursor=Cursors.Hand,ToolTip=livro.Nome+"  •  "+livro.Codigo+"\n"+livro.Autor+"  ·  "+livro.Tipo+"  ·  "+livro.Ano};
         caixa.MouseLeftButtonDown+=(s,e)=>{
-            selecionado=livro; Marcar(); Selecao();
-            UI<TextBlock>("Total").Text=livro.Nome+"  ·  "+livro.Autor+"  ·  "+livro.Ano+"  ·  "+livro.Tipo;
+            Selecionar(livro);
             if(e.ClickCount==2)Editar();
         };
         caixas.Add(livro,caixa);Posicionar(caixa,x,y);
     }
     void Marcar(){
+        UI<TextBlock>("Posicao").Text=(indiceAtual+1)+" / "+encontrados.Count;
+        Botao("Anterior").IsEnabled=Botao("Proximo").IsEnabled=encontrados.Count>0;
         foreach(var par in caixas){
             par.Value.Opacity=resultados.Contains(par.Key)?1:.32;
-            par.Value.BorderBrush=par.Key==selecionado?Cor("#EEA627"):Cor(grupo==3?"#79A79A":"#00000000");
+            bool atual=indiceAtual>=0 && par.Key==encontrados[indiceAtual];
+            par.Value.BorderBrush=par.Key==selecionado?Cor("#EEA627"):Cor(atual?"#50BBA5":grupo==3?"#79A79A":"#00000000");
         }
     }
     void Desenhar(){
         tela.Children.Clear(); caixas.Clear();
         int n=livros.Count;
+        encontrados=livros.Where(resultados.Contains).ToList();
+        indiceAtual=encontrados.Count==0?-1:0;
+        if(zoom==0 && Campo("Busca").Text.Trim().Length>0)zoom=1;
         tela.Width=540;tela.Height=340;
         if(n>0 && resultados.Count>0){
             if(grupo==0){
@@ -120,11 +169,7 @@ partial class Estante {
             }else Arvore();
         }
         Marcar();Escala();
-        rolagem.ScrollToTop();rolagem.ScrollToLeftEnd();
-        if(resultados.Count>0 && resultados.Count<n){
-            var primeiro=caixas[livros.First(resultados.Contains)];
-            janela.Dispatcher.BeginInvoke(new Action(()=>primeiro.BringIntoView()),System.Windows.Threading.DispatcherPriority.Loaded);
-        }
+        janela.Dispatcher.BeginInvoke(new Action(Centralizar),System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     // Os filhos são definidos pela sequência de inserção, antes de calcular a posição de cada nó.
