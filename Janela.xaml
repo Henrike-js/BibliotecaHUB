@@ -20,7 +20,7 @@
 <DockPanel Grid.Column="1" Margin="24,30,24,24">
 <StackPanel DockPanel.Dock="Top">
 <TextBlock Text="MINHA BIBLIOTECA" FontSize="11" Foreground="#617971" FontWeight="Bold"/>
-<DockPanel><Button DockPanel.Dock="Right" Name="Novo" Content="＋  Cadastrar livro" VerticalAlignment="Center"/><TextBlock Name="Titulo" FontFamily="Georgia" FontSize="34" Margin="0,6"/></DockPanel>
+<DockPanel><Button DockPanel.Dock="Right" Name="Novo" Content="＋  Cadastrar livro" VerticalAlignment="Center"/><Button Name="Ouvir" DockPanel.Dock="Right" Content="▶  Ouvir explicação" Background="#DCEAE3" Foreground="#144D41" Margin="0,0,10,0" VerticalAlignment="Center"/><TextBlock Name="Titulo" FontFamily="Georgia" FontSize="34" Margin="0,6"/></DockPanel>
 <TextBlock Name="Regra" Foreground="#526960" TextWrapping="Wrap" Height="44"/>
 <TextBlock Text="Buscar por título, autor, tipo, ano ou código" Foreground="#526960"/><TextBox Name="Busca" ToolTip="Título, autor, tipo, ano ou código" Margin="0,4,0,16"/>
 </StackPanel>

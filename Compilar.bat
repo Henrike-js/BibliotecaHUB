@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
 set "fx=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
-"%fx%\csc.exe" /nologo /target:winexe /out:Biblioteca.exe /resource:Cadastro.xaml,Cadastro.xaml /resource:Janela.xaml,Janela.xaml /lib:"%fx%\WPF" /r:PresentationFramework.dll,PresentationCore.dll,WindowsBase.dll,System.Xaml.dll Banco.cs Estante.cs Visual.cs
+"%fx%\csc.exe" /nologo /resource:Audio\0.wav,audio0.wav /resource:Audio\1.wav,audio1.wav /resource:Audio\2.wav,audio2.wav /resource:Audio\3.wav,audio3.wav /resource:Audio\4.wav,audio4.wav /resource:Audio\5.wav,audio5.wav /resource:Audio\6.wav,audio6.wav /resource:Audio\7.wav,audio7.wav /resource:Audio\8.wav,audio8.wav /resource:Audio\9.wav,audio9.wav /resource:Audio\10.wav,audio10.wav /resource:Audio\11.wav,audio11.wav /resource:Audio\12.wav,audio12.wav /resource:Audio\13.wav,audio13.wav /resource:Audio\14.wav,audio14.wav /resource:Audio\15.wav,audio15.wav /target:winexe /out:Biblioteca.exe /resource:Cadastro.xaml,Cadastro.xaml /resource:Janela.xaml,Janela.xaml /lib:"%fx%\WPF" /r:PresentationFramework.dll,PresentationCore.dll,WindowsBase.dll,System.Xaml.dll Banco.cs Estante.cs Visual.cs Aula.cs

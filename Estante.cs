@@ -25,6 +25,7 @@ partial class Estante {
         using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Janela.xaml"))
             janela=(Window)XamlReader.Load(s);
         IniciarDesenho();
+        Botao("Ouvir").Click+=(s,e)=>new Aula(janela,grupo,nomes[grupo]).ShowDialog();
         var menu=UI<StackPanel>("Menu");
         for(int i=0;i<4;i++){
             int g=i;

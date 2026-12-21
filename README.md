@@ -15,3 +15,9 @@ Escolha a coleção e clique em **Cadastrar livro**. O código é único dentro 
 A fila remove o primeiro livro e a pilha remove o último inserido. A árvore é reconstruída pela ordem de cadastro, comparando os códigos.
 
 Os dados ficam em `%LOCALAPPDATA%\BibliotecaGrafica\livros.sqlite`. Em um perfil novo, as coleções começam vazias. O aplicativo usa a biblioteca SQLite do Windows.
+
+## Demonstrações narradas
+
+Selecione uma coleção e clique em **Ouvir explicação**. Cada animação mostra a inclusão de Iracema em quatro passos, com legendas e narração em português brasileiro. Use Pausar, Continuar, Parar ou Repetir para acompanhar no seu ritmo. A demonstração não altera os livros cadastrados.
+
+Os 16 trechos da voz sintética Dora (Kokoro) ficam em `Audio` e são incorporados ao executável na compilação. A reprodução funciona offline.
