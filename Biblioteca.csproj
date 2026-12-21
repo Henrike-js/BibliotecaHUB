@@ -1,0 +1,17 @@
+﻿<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<PropertyGroup>
+<Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+<Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+<ProjectGuid>{96F1FFDC-95D2-4484-BB55-E0D1D0F447C8}</ProjectGuid>
+<OutputType>WinExe</OutputType><AssemblyName>Biblioteca</AssemblyName>
+<TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+<OutputPath>bin\$(Configuration)\</OutputPath>
+</PropertyGroup>
+<ItemGroup>
+<Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xaml"/>
+<Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/><Reference Include="WindowsBase"/>
+<Compile Include="Estante.cs"/><Compile Include="Banco.cs"/><Compile Include="Visual.cs"/>
+<EmbeddedResource Include="Cadastro.xaml"><LogicalName>Cadastro.xaml</LogicalName></EmbeddedResource><EmbeddedResource Include="Janela.xaml"><LogicalName>Janela.xaml</LogicalName></EmbeddedResource>
+</ItemGroup>
+<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
