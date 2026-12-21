@@ -1,0 +1,163 @@
+﻿using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows.Input;
+
+partial class Estante {
+    Canvas tela;
+    ScrollViewer rolagem;
+    double zoom;
+    HashSet<Livro> resultados;
+    Dictionary<Livro,Border> caixas = new Dictionary<Livro,Border>();
+    string[] cores={"#176657","#305E83","#96532F","#685182","#8C4054","#436B46"};
+    Brush Cor(string valor){return (Brush)new BrushConverter().ConvertFromString(valor);}
+    void IniciarDesenho(){
+        tela=UI<Canvas>("Desenho");
+        rolagem=UI<ScrollViewer>("Rolagem");
+        rolagem.SizeChanged+=(s,e)=>Escala();
+        Botao("Mais").Click+=(s,e)=>Ampliar(1.2);
+        Botao("Menos").Click+=(s,e)=>Ampliar(1/1.2);
+        Botao("Ajustar").Click+=(s,e)=>{zoom=0;Escala();};
+    }
+    void Ampliar(double fator){
+        zoom=Math.Max(.03,Math.Min(3,((ScaleTransform)tela.LayoutTransform).ScaleX*fator));
+        Escala();
+    }
+    void Escala(){
+        if(double.IsNaN(tela.Width))return; if(rolagem.ActualWidth<1){tela.LayoutTransform=new ScaleTransform(1,1);return;}
+        double escala=Math.Min((rolagem.ActualWidth-12)/tela.Width,(rolagem.ActualHeight-12)/tela.Height);
+        escala=zoom>0?zoom:Math.Max(.08,Math.Min(1.1,escala));
+        tela.LayoutTransform=new ScaleTransform(escala,escala);
+    }
+    void Posicionar(FrameworkElement e,double x,double y){
+        Canvas.SetLeft(e,x); Canvas.SetTop(e,y); tela.Children.Add(e);
+    }
+    TextBlock Texto(string valor,double tamanho,string cor,bool forte=false){
+        return new TextBlock{Text=valor,FontSize=tamanho,Foreground=Cor(cor),FontWeight=forte?FontWeights.SemiBold:FontWeights.Normal,TextAlignment=TextAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis};
+    }
+    void Legenda(string s,double x,double y,double w,double tam=12){
+        var t=Texto(s,tam,"#275D53",true); t.Width=w;Posicionar(t,x,y);
+    }
+    void Linha(double x,double y,double x2,double y2){
+        Posicionar(new Line{X1=x,Y1=y,X2=x2,Y2=y2,Stroke=Cor("#548579"),StrokeThickness=2.5},0,0);
+    }
+    void LivroVisual(int i,double x,double y,double w,double h){
+        var livro=livros[i];
+        var cor=cores[i%cores.Length];
+        bool escuro=grupo==1||grupo==2;
+        var bloco=new StackPanel{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(7,0,7,0)};
+        var codigo=Texto("#"+livro.Codigo,13,escuro?"#FFF0C8":cor,true);
+        var titulo=Texto(livro.Nome,grupo==3?14:15,escuro?"White":"#153C35",true);
+        var autor=Texto(livro.Autor,12,escuro?"#F2F6F2":"#506860");
+        if(grupo==0||grupo==2){
+            var linha=new DockPanel();
+            codigo.Width=88; codigo.VerticalAlignment=VerticalAlignment.Center;
+            linha.Children.Add(codigo);
+            var dados=new StackPanel();
+            titulo.TextAlignment=autor.TextAlignment=TextAlignment.Left;
+            autor.Text+="  ·  "+livro.Ano+"  ·  "+livro.Tipo;
+            dados.Children.Add(titulo); dados.Children.Add(autor);linha.Children.Add(dados);
+            bloco.Children.Add(linha);
+        }else{
+            bloco.Children.Add(codigo);
+            titulo.TextWrapping=TextWrapping.Wrap;
+            titulo.MaxHeight=grupo==1?82:37;
+            titulo.Margin=new Thickness(0,grupo==1?10:1,0,grupo==1?10:0);
+            bloco.Children.Add(titulo);
+            if(grupo==1){
+                autor.TextWrapping=TextWrapping.Wrap;autor.MaxHeight=35;bloco.Children.Add(autor);
+            }
+        }
+        var caixa=new Border{Width=w,Height=h,CornerRadius=new CornerRadius(grupo==3?18:8),
+            BorderThickness=new Thickness(3),Background=escuro?Cor(cor):Brushes.White,Child=bloco,
+            Cursor=Cursors.Hand,ToolTip=livro.Nome+"  •  "+livro.Codigo+"\n"+livro.Autor+"  ·  "+livro.Tipo+"  ·  "+livro.Ano};
+        caixa.MouseLeftButtonDown+=(s,e)=>{
+            selecionado=livro; Marcar(); Selecao();
+            UI<TextBlock>("Total").Text=livro.Nome+"  ·  "+livro.Autor+"  ·  "+livro.Ano+"  ·  "+livro.Tipo;
+            if(e.ClickCount==2)Editar();
+        };
+        caixas.Add(livro,caixa);Posicionar(caixa,x,y);
+    }
+    void Marcar(){
+        foreach(var par in caixas){
+            par.Value.Opacity=resultados.Contains(par.Key)?1:.32;
+            par.Value.BorderBrush=par.Key==selecionado?Cor("#EEA627"):Cor(grupo==3?"#79A79A":"#00000000");
+        }
+    }
+    void Desenhar(){
+        tela.Children.Clear(); caixas.Clear();
+        int n=livros.Count;
+        tela.Width=540;tela.Height=340;
+        if(n>0 && resultados.Count>0){
+            if(grupo==0){
+                tela.Height=n*78+6;
+                for(int i=0;i<n;i++){
+                    double y=8+i*78;
+                    LivroVisual(i,64,y,450,56);
+                    Legenda((i+1).ToString("00"),0,y+15,62,16);
+                    if(i<n-1)Legenda("↕",262,y+52,54,19);
+                }
+            }else if(grupo==1){
+                tela.Width=n*132+2;tela.Height=264;
+                for(int i=0;i<n;i++){
+                    double x=12+i*132;
+                    Legenda(i==0?"FRENTE":i==n-1?"FIM":(i+1)+"º",x,4,110);
+                    LivroVisual(i,x,32,110,190);
+                    if(i>0) Legenda("←",x-24,110,26,19);
+                }
+                Legenda(n==1?"SAÍDA / ENTRADA":"←  SAÍDA",12,234,110);
+                if(n>1)Legenda("ENTRADA  ←",tela.Width-122,234,110);
+            }else if(grupo==2){
+                tela.Height=65*n+67;
+                Legenda("↑  TOPO  ↓",0,2,540,14);
+                for(int i=0;i<n;i++)LivroVisual(i,60,32+65*i,420,62);
+                Linha(45,65*n+34,495,65*n+34);
+                Legenda("BASE",0,65*n+41,540);
+            }else Arvore();
+        }
+        Marcar();Escala();
+        rolagem.ScrollToTop();rolagem.ScrollToLeftEnd();
+        if(resultados.Count>0 && resultados.Count<n){
+            var primeiro=caixas[livros.First(resultados.Contains)];
+            janela.Dispatcher.BeginInvoke(new Action(()=>primeiro.BringIntoView()),System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+    }
+
+    // Os filhos são definidos pela sequência de inserção, antes de calcular a posição de cada nó.
+    class No {
+        public int indice,nivel;
+        public No pai,esq,dir;
+        public double x;
+        public double Y {get{return 28+nivel*88;}}
+    }
+    void Arvore(){
+        var nos=new List<No>();
+        for(int i=0;i<livros.Count;i++){
+            var novo=new No{indice=i};
+            if(i>0){
+                var atual=nos[0];
+                while(true){
+                    bool menor=livros[i].Codigo<livros[atual.indice].Codigo;
+                    var filho=menor?atual.esq:atual.dir;
+                    if(filho!=null){atual=filho;continue;}
+                    novo.pai=atual;novo.nivel=atual.nivel+1;
+                    if(menor)atual.esq=novo;else atual.dir=novo;
+                    break;
+                }
+            }
+            nos.Add(novo);
+        }
+        // A ordem simétrica mantém todo o ramo esquerdo antes do pai e o direito depois.
+        int pos=0;
+        foreach(var no in nos.OrderBy(t=>livros[t.indice].Codigo)) no.x=88+pos++*85;
+        tela.Width=176+85*(nos.Count-1);
+        tela.Height=nos.Max(t=>t.Y)+76;
+        Legenda("RAIZ",nos[0].x-55,8,110);
+        foreach(var no in nos.Skip(1)) Linha(no.pai.x,no.pai.Y+65,no.x,no.Y);
+        foreach(var no in nos)LivroVisual(no.indice,no.x-78,no.Y,156,65);
+    }
+}

@@ -1,0 +1,37 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Estante • Biblioteca gráfica" Width="1160" Height="740" MinWidth="990" MinHeight="675" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14" Foreground="#193C36" Background="#F5F6F2">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#186253"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="14,11"/><Setter Property="FontWeight" Value="SemiBold"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="face" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="face" Property="Opacity" Value=".8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="face" Property="Opacity" Value=".42"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="TextBox"><Setter Property="Padding" Value="10,8"/><Setter Property="BorderBrush" Value="#CBD6CF"/><Setter Property="MaxLength" Value="150"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+<Style TargetType="Label"><Setter Property="Foreground" Value="#46635C"/><Setter Property="Padding" Value="0,12,0,5"/></Style>
+
+
+</Window.Resources>
+<Grid Background="#F5F6F2"><Grid.ColumnDefinitions><ColumnDefinition Width="184"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Background="#143F37" Padding="16,32"><DockPanel>
+<StackPanel DockPanel.Dock="Top">
+<StackPanel Orientation="Horizontal" Margin="6,0,0,48"><Path Stroke="#EAC57B" StrokeThickness="4" Data="M2,3 V27 M10,0 V27 M18,5 L25,27" Margin="0,4,12,0"/><TextBlock Text="Estante" FontFamily="Georgia" FontSize="26" Foreground="White"/></StackPanel>
+<TextBlock Text="COLEÇÕES" Foreground="#AEC9C0" FontSize="11" Margin="12,0,0,14"/>
+<StackPanel Name="Menu"/>
+</StackPanel>
+<TextBlock VerticalAlignment="Bottom" Text="Trabalho Interdisciplinar" Foreground="#AEC9C0" FontSize="12"/>
+</DockPanel></Border>
+<DockPanel Grid.Column="1" Margin="24,30,24,24">
+<StackPanel DockPanel.Dock="Top">
+<TextBlock Text="MINHA BIBLIOTECA" FontSize="11" Foreground="#617971" FontWeight="Bold"/>
+<DockPanel><Button DockPanel.Dock="Right" Name="Novo" Content="＋  Cadastrar livro" VerticalAlignment="Center"/><TextBlock Name="Titulo" FontFamily="Georgia" FontSize="34" Margin="0,6"/></DockPanel>
+<TextBlock Name="Regra" Foreground="#526960" TextWrapping="Wrap" Height="44"/>
+<TextBlock Text="Buscar por título, autor, tipo, ano ou código" Foreground="#526960"/><TextBox Name="Busca" ToolTip="Título, autor, tipo, ano ou código" Margin="0,4,0,16"/>
+</StackPanel>
+<StackPanel DockPanel.Dock="Bottom">
+<DockPanel Margin="0,8"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button Name="Menos" Content="−" Padding="10,5"/><Button Name="Ajustar" Content="Ajustar" Padding="10,5" Margin="4,0"/><Button Name="Mais" Content="+" Padding="10,5"/></StackPanel><TextBlock Name="Total" VerticalAlignment="Center" Foreground="#526960" TextTrimming="CharacterEllipsis"/></DockPanel>
+<StackPanel Orientation="Horizontal"><Button Name="Editar" IsEnabled="False" Content="Editar" Margin="0,0,10,0"/><Button Name="Excluir" IsEnabled="False" Background="#F4DFD6" Foreground="#933E29"/><TextBlock Name="Estado" Margin="14,0" VerticalAlignment="Center"/> </StackPanel>
+</StackPanel>
+<Grid>
+<Border Background="#EDF1EB" CornerRadius="10"><ScrollViewer Name="Rolagem" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"><Canvas Name="Desenho" HorizontalAlignment="Center" VerticalAlignment="Center"/></ScrollViewer></Border>
+<StackPanel Name="Vazio" VerticalAlignment="Center" IsHitTestVisible="False">
+<Path Stroke="#538577" StrokeThickness="2" HorizontalAlignment="Center" Data="M0,0 Q13,-3 25,5 Q37,-3 50,0 V33 Q37,30 25,38 Q13,30 0,33 Z M25,5 V38"/>
+<TextBlock Name="Mensagem" HorizontalAlignment="Center" FontSize="18" Margin="0,15,0,0"/>
+</StackPanel></Grid></DockPanel>
+</Grid></Window>

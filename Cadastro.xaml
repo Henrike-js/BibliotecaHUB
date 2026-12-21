@@ -1,0 +1,12 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="420" Height="650" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="#193C36"><ScrollViewer VerticalScrollBarVisibility="Auto"><Border  Background="White" Padding="28,20"><StackPanel>
+<TextBlock Name="FormTitulo" Text="Novo livro" FontFamily="Georgia" FontSize="24" Margin="0,0,0,10"/>
+<Label Content="_Código" Target="{Binding ElementName=Codigo}"/><TextBox Name="Codigo"/>
+<Label Content="_Título" Target="{Binding ElementName=Nome}"/><TextBox Name="Nome"/>
+<Label Content="_Autor" Target="{Binding ElementName=Autor}"/><TextBox Name="Autor"/>
+<Label Content="Ti_po" Target="{Binding ElementName=Tipo}"/><TextBox Name="Tipo"/>
+<Label Content="Ano de _lançamento" Target="{Binding ElementName=Ano}"/><TextBox Name="Ano"/>
+<Button Name="Salvar" Content="Cadastrar livro" IsDefault="True" Margin="0,22,0,6"/>
+<Button Name="Cancelar" Content="Cancelar" IsCancel="True" Background="#E9F0ED" Foreground="#26574B"/>
+<TextBlock Name="Erro" TextWrapping="Wrap" Margin="0,14,0,0" Foreground="#346F61"/>
+</StackPanel></Border>
+</ScrollViewer></Window>
