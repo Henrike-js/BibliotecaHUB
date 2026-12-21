@@ -16,8 +16,6 @@ A fila remove o primeiro livro e a pilha remove o último inserido. A árvore é
 
 Os dados ficam em `%LOCALAPPDATA%\BibliotecaGrafica\livros.sqlite`. Em um perfil novo, as coleções começam vazias. O aplicativo usa a biblioteca SQLite do Windows.
 
-## Demonstrações narradas
+## Demonstrações animadas
 
-Selecione uma coleção e clique em **Ouvir explicação**. Cada animação mostra a inclusão de Iracema em quatro passos, com legendas e narração em português brasileiro. Use Pausar, Continuar, Parar ou Repetir para acompanhar no seu ritmo. A demonstração não altera os livros cadastrados.
-
-Os 16 trechos da voz sintética Dora (Kokoro) ficam em `Audio` e são incorporados ao executável na compilação. A reprodução funciona offline.
+Selecione uma coleção e clique em **Ver demonstração**. O texto e a animação aparecem lado a lado. Clique em **Iniciar** para acompanhar os quatro passos com a voz Microsoft Maria (português do Brasil) do Windows. O trecho em destaque acompanha a narração. As cenas mostram acesso, inserção e vínculos na lista; entrada e saída na fila e na pilha; e busca por ramos e aplicações da árvore binária. Use **Pausar**, **Continuar**, **Parar** ou **Repetir** quando quiser. Se a voz Maria não estiver disponível, a demonstração continua com o texto em destaque. A demonstração não altera os livros cadastrados.
