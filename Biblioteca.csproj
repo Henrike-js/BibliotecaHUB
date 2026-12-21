@@ -8,7 +8,7 @@
 <OutputPath>bin\$(Configuration)\</OutputPath>
 </PropertyGroup>
 <ItemGroup>
-<Reference Include="System"/><EmbeddedResource Include="Audio\*.wav"><LogicalName>audio%(Filename).wav</LogicalName></EmbeddedResource><Reference Include="System.Core"/><Reference Include="System.Xaml"/>
+<Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xaml"/><Reference Include="System.Speech"/>
 <Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/><Reference Include="WindowsBase"/>
 <Compile Include="Estante.cs"/><Compile Include="Banco.cs"/><Compile Include="Visual.cs"/><Compile Include="Aula.cs"/>
 <EmbeddedResource Include="Cadastro.xaml"><LogicalName>Cadastro.xaml</LogicalName></EmbeddedResource><EmbeddedResource Include="Janela.xaml"><LogicalName>Janela.xaml</LogicalName></EmbeddedResource>
