@@ -1,6 +1,0 @@
-C:\Users\525963\Desktop\TrabalhoInterdisciplinar\TrabalhoInterdisciplinar\bin\Debug\TrabalhoInterdisciplinar.exe.config
-C:\Users\525963\Desktop\TrabalhoInterdisciplinar\TrabalhoInterdisciplinar\bin\Debug\TrabalhoInterdisciplinar.exe
-C:\Users\525963\Desktop\TrabalhoInterdisciplinar\TrabalhoInterdisciplinar\bin\Debug\TrabalhoInterdisciplinar.pdb
-C:\Users\525963\Desktop\TrabalhoInterdisciplinar\TrabalhoInterdisciplinar\obj\Debug\TrabalhoInterdisciplinar.csprojResolveAssemblyReference.cache
-C:\Users\525963\Desktop\TrabalhoInterdisciplinar\TrabalhoInterdisciplinar\obj\Debug\TrabalhoInterdisciplinar.exe
-C:\Users\525963\Desktop\TrabalhoInterdisciplinar\TrabalhoInterdisciplinar\obj\Debug\TrabalhoInterdisciplinar.pdb

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
 VisualStudioVersion = 12.0.21005.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrabalhoInterdisciplinar", "TrabalhoInterdisciplinar\TrabalhoInterdisciplinar.csproj", "{5C349868-4A3A-47F8-B9ED-ED5C363D949A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Biblioteca", "Biblioteca.csproj", "{96F1FFDC-95D2-4484-BB55-E0D1D0F447C8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +11,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{5C349868-4A3A-47F8-B9ED-ED5C363D949A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5C349868-4A3A-47F8-B9ED-ED5C363D949A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5C349868-4A3A-47F8-B9ED-ED5C363D949A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5C349868-4A3A-47F8-B9ED-ED5C363D949A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{96F1FFDC-95D2-4484-BB55-E0D1D0F447C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96F1FFDC-95D2-4484-BB55-E0D1D0F447C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96F1FFDC-95D2-4484-BB55-E0D1D0F447C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96F1FFDC-95D2-4484-BB55-E0D1D0F447C8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

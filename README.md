@@ -6,7 +6,7 @@ Aplicativo em C# e WPF para explorar lista duplamente encadeada, fila, pilha e �
 
 Abra `Biblioteca.csproj` no Visual Studio com o suporte a desktop .NET e o .NET Framework 4.8. Outra opção no Windows de 64 bits é executar `Compilar.bat` e abrir `Biblioteca.exe` na raiz do projeto.
 
-A solução `TrabalhoInterdisciplinar.sln` continua disponível para o projeto de console original.
+A solução `TrabalhoInterdisciplinar.sln` abre o projeto gráfico `Biblioteca.csproj`.
 
 ## Usar
 
