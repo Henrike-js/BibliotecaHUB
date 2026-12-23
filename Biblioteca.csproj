@@ -1,4 +1,4 @@
-﻿<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 <PropertyGroup>
 <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
 <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -9,9 +9,20 @@
 </PropertyGroup>
 <ItemGroup>
 <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xaml"/><Reference Include="System.Speech"/>
+<Reference Include="System.Xml"/>
 <Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/><Reference Include="WindowsBase"/>
-<Compile Include="Estante.cs"/><Compile Include="Banco.cs"/><Compile Include="Visual.cs"/><Compile Include="Aula.cs"/>
-<EmbeddedResource Include="Cadastro.xaml"><LogicalName>Cadastro.xaml</LogicalName></EmbeddedResource><EmbeddedResource Include="Janela.xaml"><LogicalName>Janela.xaml</LogicalName></EmbeddedResource>
+<Compile Include="Estante.cs"/>
+<Compile Include="Models\Livro.cs"/>
+<Compile Include="Data\Banco.cs"/>
+<Compile Include="Estruturas\Lista.cs"/>
+<Compile Include="Estruturas\Fila.cs"/>
+<Compile Include="Estruturas\Pilha.cs"/>
+<Compile Include="Estruturas\Arvore.cs"/>
+<Compile Include="Services\Validacao.cs"/>
+<Compile Include="Services\Narracao.cs"/>
+<Compile Include="Visualizacao\Visual.cs"/>
+<Compile Include="Visualizacao\Aula.cs"/>
+<EmbeddedResource Include="Views\Cadastro.xaml"><LogicalName>Cadastro.xaml</LogicalName></EmbeddedResource><EmbeddedResource Include="Views\Janela.xaml"><LogicalName>Janela.xaml</LogicalName></EmbeddedResource>
 </ItemGroup>
 <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
 </Project>

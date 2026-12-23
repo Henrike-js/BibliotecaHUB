@@ -1,6 +1,7 @@
 ﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="420" Height="650" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="#193C36"><ScrollViewer VerticalScrollBarVisibility="Auto"><Border  Background="White" Padding="28,20"><StackPanel>
 <TextBlock Name="FormTitulo" Text="Novo livro" FontFamily="Georgia" FontSize="24" Margin="0,0,0,10"/>
 <Label Content="_Código" Target="{Binding ElementName=Codigo}"/><TextBox Name="Codigo"/>
+<TextBlock Name="ErroCodigo" Foreground="Firebrick" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,4,0,0"/>
 <Label Content="_Título" Target="{Binding ElementName=Nome}"/><TextBox Name="Nome"/>
 <Label Content="_Autor" Target="{Binding ElementName=Autor}"/><TextBox Name="Autor"/>
 <Label Content="Ti_po" Target="{Binding ElementName=Tipo}"/><TextBox Name="Tipo"/>

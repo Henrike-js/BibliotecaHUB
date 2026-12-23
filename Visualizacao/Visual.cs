@@ -51,10 +51,25 @@ partial class Estante {
         rolagem.ScrollToVerticalOffset(y*fator-rolagem.ViewportHeight/2);
         if(selecionado!=null || Campo("Busca").Text.Trim().Length>0 || fator>1 && valor/fator<.5)Centralizar();
     }
-    void Navegar(int passo){
-        if(encontrados.Count==0)return;
-        indiceAtual=(indiceAtual+passo+encontrados.Count)%encontrados.Count;
-        Selecionar(encontrados[indiceAtual]);
+    // Posições exibidas na tela começam em 1. O último livro também é uma parada.
+    int PosicaoDestino(int direcao){
+        int total = encontrados.Count;
+        if(total == 0) return 0;
+        int atual = indiceAtual + 1;
+        if(atual == 0) return direcao > 0 ? 1 : total;
+        if(direcao > 0 && atual == total) return 1;
+        if(direcao < 0 && atual == 1) return total;
+
+        if(grupo == 3 || total < 10 || !string.IsNullOrWhiteSpace(Campo("Busca").Text))
+            return atual + direcao;
+
+        if(direcao > 0) return Math.Min(total, (atual / 10 + 1) * 10);
+        return Math.Max(1, (atual - 1) / 10 * 10);
+    }
+    void Navegar(int direcao){
+        int destino = PosicaoDestino(direcao);
+        if(destino == 0) return;
+        Selecionar(encontrados[destino - 1]);
         Centralizar();
     }
     void Centralizar(){
@@ -128,6 +143,8 @@ partial class Estante {
     void Marcar(){
         UI<TextBlock>("Posicao").Text=(indiceAtual+1)+" / "+encontrados.Count;
         Botao("Anterior").IsEnabled=Botao("Proximo").IsEnabled=encontrados.Count>0;
+        Botao("Anterior").ToolTip="Ir para a posição "+PosicaoDestino(-1)+" (Shift + Enter)";
+        Botao("Proximo").ToolTip="Ir para a posição "+PosicaoDestino(1)+" (Enter)";
         foreach(var par in caixas){
             par.Value.Opacity=resultados.Contains(par.Key)?1:.32;
             bool atual=indiceAtual>=0 && par.Key==encontrados[indiceAtual];
@@ -166,43 +183,28 @@ partial class Estante {
                 for(int i=0;i<n;i++)LivroVisual(i,60,32+65*i,420,62);
                 Linha(45,65*n+34,495,65*n+34);
                 Legenda("BASE",0,65*n+41,540);
-            }else Arvore();
+            }else DesenharArvore();
         }
         Marcar();Escala();
         janela.Dispatcher.BeginInvoke(new Action(Centralizar),System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
-    // Os filhos são definidos pela sequência de inserção, antes de calcular a posição de cada nó.
-    class No {
-        public int indice,nivel;
-        public No pai,esq,dir;
-        public double x;
-        public double Y {get{return 28+nivel*88;}}
-    }
-    void Arvore(){
-        var nos=new List<No>();
-        for(int i=0;i<livros.Count;i++){
-            var novo=new No{indice=i};
-            if(i>0){
-                var atual=nos[0];
-                while(true){
-                    bool menor=livros[i].Codigo<livros[atual.indice].Codigo;
-                    var filho=menor?atual.esq:atual.dir;
-                    if(filho!=null){atual=filho;continue;}
-                    novo.pai=atual;novo.nivel=atual.nivel+1;
-                    if(menor)atual.esq=novo;else atual.dir=novo;
-                    break;
-                }
-            }
-            nos.Add(novo);
+    void DesenharArvore(){
+        var nos = Arvore.Montar(livros);
+        var pontos = new Point[nos.Count];
+        int pos = 0;
+        foreach (var no in nos.OrderBy(t => livros[t.Indice].Codigo))
+            pontos[no.Indice] = new Point(88 + pos++ * 85, 28 + no.Nivel * 88);
+
+        tela.Width = 176 + 85 * (nos.Count - 1);
+        tela.Height = pontos.Max(p => p.Y) + 76;
+        Legenda("RAIZ", pontos[0].X - 55, 8, 110);
+        foreach (var no in nos.Skip(1)) {
+            var pai = pontos[no.Pai.Indice];
+            var filho = pontos[no.Indice];
+            Linha(pai.X, pai.Y + 65, filho.X, filho.Y);
         }
-        // A ordem simétrica mantém todo o ramo esquerdo antes do pai e o direito depois.
-        int pos=0;
-        foreach(var no in nos.OrderBy(t=>livros[t.indice].Codigo)) no.x=88+pos++*85;
-        tela.Width=176+85*(nos.Count-1);
-        tela.Height=nos.Max(t=>t.Y)+76;
-        Legenda("RAIZ",nos[0].x-55,8,110);
-        foreach(var no in nos.Skip(1)) Linha(no.pai.x,no.pai.Y+65,no.x,no.Y);
-        foreach(var no in nos)LivroVisual(no.indice,no.x-78,no.Y,156,65);
+        for (int i = 0; i < pontos.Length; i++)
+            LivroVisual(i, pontos[i].X - 78, pontos[i].Y, 156, 65);
     }
 }
