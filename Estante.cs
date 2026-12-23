@@ -57,7 +57,15 @@ partial class Estante {
         Atualizar();
     }
     void Atualizar(){
-        livros=banco.Ler(grupo); zoom=1;
+        var cadastro = banco.LerPorCadastro(grupo);
+        switch (grupo) {
+            case 0: livros = Lista.Organizar(cadastro); break;
+            case 1: livros = Fila.Organizar(cadastro); break;
+            case 2: livros = Pilha.Organizar(cadastro); break;
+            case 3: livros = cadastro; break;
+            default: throw new ArgumentOutOfRangeException("grupo");
+        }
+        zoom=1;
         Campo("Busca").Clear();
         Filtrar();
     }
@@ -97,6 +105,8 @@ partial class Estante {
                 Campo("Autor").Text=livro.Autor;
                 Campo("Tipo").Text=livro.Tipo;
                 Campo("Ano").Text=livro.Ano.ToString();
+            }else{
+                Campo("Codigo").TextChanged+=(s,e)=>ValidarCodigo();
             }
             Botao("Salvar").Content=editando?"Salvar alterações":"Salvar livro";
             Botao("Salvar").Click+=(s,e)=>Salvar();
@@ -104,11 +114,24 @@ partial class Estante {
             formulario.ShowDialog();
         }finally{formulario=null;editando=false;}
     }
+    int? ValidarCodigo(bool aoSalvar=false){
+        string texto=Campo("Codigo").Text.Trim();
+        int? codigo=Validacao.Codigo(texto);
+        var erro=UI<TextBlock>("ErroCodigo");
+        erro.Visibility=Visibility.Collapsed;
+        if(codigo.HasValue)return codigo;
+        if(texto.Length==0 && !aoSalvar)return null;
+        erro.Text=texto.Length==0?"Informe o código do livro.":
+            "O código deve ser um número inteiro. Exemplo: 123.";
+        erro.Visibility=Visibility.Visible;
+        return null;
+    }
     void Salvar(){
-        int cod,ano;
-        if(!int.TryParse(Campo("Codigo").Text,out cod)){Aviso("Digite um código inteiro.",true);return;}
+        int? codigo=ValidarCodigo(true);
+        if(!codigo.HasValue){Campo("Codigo").Focus();return;}
+        int cod=codigo.Value,ano;
         if(!editando && livros.Any(l=>l.Codigo==cod)){Aviso("Código já usado nesta coleção.",true);return;}
-        if(!int.TryParse(Campo("Ano").Text,out ano)||ano<1||ano>9999){Aviso("Informe um ano entre 1 e 9999.",true);return;}
+        if(!Validacao.Ano(Campo("Ano").Text,out ano)){Aviso("Informe um ano entre 1 e 9999.",true);return;}
         var livro=new Livro{Codigo=cod,Ano=ano,Nome=Campo("Nome").Text.Trim(),Autor=Campo("Autor").Text.Trim(),Tipo=Campo("Tipo").Text.Trim()};
         if(livro.Nome==""||livro.Autor==""||livro.Tipo==""){Aviso("Preencha título, autor e tipo.",true);return;}
         try{

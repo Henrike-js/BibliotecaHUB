@@ -164,22 +164,11 @@ class Aula : Window {
         }
         if(pos<texto.Length)bloco.Inlines.Add(new Run(texto.Substring(pos)));
     }
-    internal static bool SelecionarMaria(SpeechSynthesizer sintetizador){
-        foreach(var instalada in sintetizador.GetInstalledVoices()){
-            var info=instalada.VoiceInfo;
-            if(instalada.Enabled && info.Culture.Name=="pt-BR" &&
-               info.Name.IndexOf("Maria",StringComparison.OrdinalIgnoreCase)>=0){
-                sintetizador.SelectVoice(info.Name);
-                return true;
-            }
-        }
-        return false;
-    }
     void PrepararVoz(){
         if(voz!=null || vozIndisponivel)return;
         try{
             voz=new SpeechSynthesizer();
-            if(!SelecionarMaria(voz)){FalhaNaVoz();return;}
+            if(!Narracao.SelecionarMaria(voz)){FalhaNaVoz();return;}
             voz.Rate=0;
             voz.SetOutputToDefaultAudioDevice();
             voz.SpeakCompleted+=(s,e)=>Dispatcher.BeginInvoke(new Action(()=>{

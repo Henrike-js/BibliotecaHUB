@@ -1,15 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
-
-public class Livro {
-    public int Codigo {get;set;}
-    public string Nome {get;set;}
-    public string Autor {get;set;}
-    public string Tipo {get;set;}
-    public int Ano {get;set;}
-}
 
 class Banco : IDisposable {
     const string Lib="winsqlite3.dll";
@@ -45,26 +36,13 @@ class Banco : IDisposable {
         else Executar("INSERT INTO livros(grupo,codigo,nome,autor,tipo,ano) VALUES("+grupo+","+l.Codigo+","+campos+")");
     }
     public void Excluir(int grupo,int codigo){Executar("DELETE FROM livros WHERE grupo="+grupo+" AND codigo="+codigo);}
-    public List<Livro> Ler(int grupo){
-        var lista=new LinkedList<Livro>();
-        var fila=new Queue<Livro>();
-        var pilha=new Stack<Livro>();
+    public List<Livro> LerPorCadastro(int grupo){
         var insercao=new List<Livro>();
         Executar("SELECT codigo,nome,autor,tipo,ano FROM livros WHERE grupo="+grupo+" ORDER BY id", st=>{
             var l=new Livro{Codigo=int.Parse(Texto(st,0)),Nome=Texto(st,1),Autor=Texto(st,2),Tipo=Texto(st,3),Ano=int.Parse(Texto(st,4))};
-            switch(grupo){
-                case 0: lista.AddFirst(l); break;
-                case 1: fila.Enqueue(l); break;
-                case 2: pilha.Push(l); break;
-                case 3: insercao.Add(l); break;
-            }
+            insercao.Add(l);
         });
-        switch(grupo){
-            case 0:return lista.ToList();
-            case 1:return fila.ToList();
-            case 2:return pilha.ToList();
-            default:return insercao;
-        }
+        return insercao;
     }
     public void Dispose(){sqlite3_close(db);}
 }

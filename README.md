@@ -8,9 +8,22 @@ Abra `Biblioteca.csproj` no Visual Studio com o suporte a desktop .NET e o .NET 
 
 A solução `BibliotecaHUB.sln` abre o projeto gráfico `Biblioteca.csproj`.
 
+## Organização do projeto
+
+- `Estante.cs` inicia o aplicativo, recebe os comandos da interface e carrega a coleção escolhida.
+- `Models/Livro.cs` define os dados de um livro. `Data/Banco.cs` grava e lê os registros do SQLite em ordem de cadastro.
+- `Estruturas/Lista.cs` insere cada livro no início de uma lista duplamente encadeada.
+- `Estruturas/Fila.cs` mantém o primeiro livro cadastrado na frente da fila.
+- `Estruturas/Pilha.cs` coloca o último livro cadastrado no topo.
+- `Estruturas/Arvore.cs` monta os nós da árvore binária de busca comparando os códigos na ordem de cadastro.
+- `Views/` contém as telas XAML. `Visualizacao/Visual.cs` calcula as posições e desenha os livros. `Visualizacao/Aula.cs` controla as demonstrações.
+- `Services/` reúne a validação de código e ano e a seleção da voz da narração.
+
 ## Usar
 
 Escolha a coleção e clique em **Cadastrar livro**. O código é único dentro de cada coleção. Clique duas vezes em um livro para editá-lo. A busca destaca os resultados sem esconder os demais nós.
+
+Na lista, na fila e na pilha com pelo menos dez livros, as setas percorrem as posições 1, 10, 20, 30 e assim por diante. Depois da última posição, voltam ao início. Com 39 livros, por exemplo, a sequência termina em 30 → 39 → 1. Na árvore, nas buscas e nas coleções menores, a navegação continua de um em um.
 
 A fila remove o primeiro livro e a pilha remove o último inserido. A árvore é reconstruída pela ordem de cadastro, comparando os códigos.
 
