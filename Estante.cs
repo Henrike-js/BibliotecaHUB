@@ -151,12 +151,12 @@ partial class Estante {
         try{
             bool primeira;
             using(var trava=new System.Threading.Mutex(true,"Local\\EstanteBibliotecaGrafica",out primeira)){
-                if(!primeira){MessageBox.Show("A biblioteca já está aberta.");return;}
+                if(!primeira){MessageBox.Show("O BiblioStruct já está aberto.");return;}
                 var pasta=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BibliotecaGrafica");
                 Directory.CreateDirectory(pasta);
                 var app=new Application();
                 using(var banco=new Banco(Path.Combine(pasta,"livros.sqlite"))) app.Run(new Estante(banco).janela);
             }
-        }catch(Exception ex){MessageBox.Show(ex.Message,"Biblioteca gráfica");}
+        }catch(Exception ex){MessageBox.Show(ex.Message,"BiblioStruct");}
     }
 }
