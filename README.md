@@ -1,12 +1,12 @@
-﻿# BibliotecaHUB
+﻿# BiblioStruct
 
 Aplicativo em C# e WPF para explorar lista duplamente encadeada, fila, pilha e árvore binária de busca com livros.
 
 ## Executar no Windows
 
-Abra `Biblioteca.csproj` no Visual Studio com o suporte a desktop .NET e o .NET Framework 4.8. Outra opção no Windows de 64 bits é executar `Compilar.bat` e abrir `Biblioteca.exe` na raiz do projeto.
+Abra `BiblioStruct.csproj` no Visual Studio com o suporte a desktop .NET e o .NET Framework 4.8. Outra opção no Windows de 64 bits é executar `Compilar.bat` e abrir `BiblioStruct.exe` na raiz do projeto.
 
-A solução `BibliotecaHUB.sln` abre o projeto gráfico `Biblioteca.csproj`.
+A solução `BiblioStruct.sln` abre o projeto gráfico `BiblioStruct.csproj`.
 
 ## Organização do projeto
 
